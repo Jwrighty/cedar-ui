@@ -70,8 +70,8 @@
 }
 
 .tab[data-selected] {
-  border-bottom-color: var(--semantic-color-action-rest);
-  color: var(--semantic-color-action-rest);
+  border-bottom-color: var(--semantic-color-text-accent);
+  color: var(--semantic-color-text-accent);
 }
 
 .tab[data-selected][data-hovered] {
@@ -100,7 +100,7 @@
 }
 
 .list[data-orientation="vertical"] .tab[data-selected] {
-  border-right-color: var(--semantic-color-action-rest);
+  border-right-color: var(--semantic-color-text-accent);
 }
 
 .panel {

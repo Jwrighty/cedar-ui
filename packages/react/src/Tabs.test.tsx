@@ -132,6 +132,15 @@ describe("Tabs", () => {
     ).toHaveTextContent("Overview panel");
   });
 
+  it("uses the readable accent, not the action fill, for the selected label", () => {
+    render(<TabsExample />);
+
+    // The action fill is about 1.6:1 on a light page (ADR-0011).
+    expect(
+      getComputedStyle(screen.getByRole("tab", { name: "Overview" })).color,
+    ).toBe("var(--semantic-color-text-accent)");
+  });
+
   it("has no axe violations", async () => {
     const { container } = render(<TabsExample />);
 
