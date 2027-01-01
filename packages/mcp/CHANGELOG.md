@@ -1,5 +1,16 @@
 # @jwrighty/cedar-mcp
 
+## 0.2.4
+
+### Patch Changes
+
+- Updated dependencies [b9b44af]
+- Updated dependencies [df57838]
+- Updated dependencies [2ee8d68]
+- Updated dependencies [28931ed]
+- Updated dependencies [8987da9]
+  - @jwrighty/cedar-react@0.4.2
+
 ## 0.2.3
 
 ### Patch Changes
