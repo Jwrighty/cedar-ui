@@ -70,6 +70,14 @@ export interface PopoverContentProps extends Omit<
 > {
   /** Maximum inline size of the overlay surface. @default "md" */
   size?: PopoverVariants["size"];
+  /**
+   * Leaves outside clicks, focus movement, focus containment, and the `dialog`
+   * role to your app. Outside clicks don't close the popover, and Escape only
+   * closes it while focus is inside. Meant for widgets that manage focus
+   * themselves, such as a combobox. The default popover already leaves the page
+   * visible, so don't set this to avoid dimming it. @default false
+   */
+  isNonModal?: boolean;
   /** Extra class names, merged after Cedar's surface and size classes. */
   className?: string;
   /** Inline styles forwarded to the portalled overlay surface. */
@@ -82,7 +90,8 @@ export interface PopoverContentProps extends Omit<
  * React Aria handles placement, collision avoidance, outside-click and Escape
  * dismissal, focus containment, focus restoration, and portal rendering. The
  * surface accepts RAC positioning props such as `placement`, `offset`, and
- * `shouldFlip`. Because it is portalled to `document.body`, apply `data-theme`
+ * `shouldFlip`. `isNonModal` turns off outside-click dismissal and the focus
+ * behaviour. Because it is portalled to `document.body`, apply `data-theme`
  * directly when the active theme does not live on `html` or `body`.
  */
 const Content = forwardRef<HTMLElement, PopoverContentProps>(function Content(

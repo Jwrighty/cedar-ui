@@ -34,6 +34,7 @@ export const popoverMeta: ComponentMeta = {
   a11yNotes: [
     "React Aria labels the popover from its trigger and moves focus into the overlay when it opens.",
     "Escape and outside interaction dismiss the popover, then focus returns to the trigger.",
+    "Do not set isNonModal on an ordinary popover: it turns off outside-click dismissal, focus movement, and the dialog role.",
     "Keep interactive content keyboard operable and use a concise trigger label that also names the popover.",
     "Positioning and collision avoidance are delegated to React Aria and adapt to the available viewport space.",
   ],
