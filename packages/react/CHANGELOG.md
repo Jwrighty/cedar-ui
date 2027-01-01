@@ -1,5 +1,15 @@
 # @jwrighty/cedar-react
 
+## 0.4.2
+
+### Patch Changes
+
+- b9b44af: Button: the ghost label uses the accent text colour, so it meets WCAG AA on light themes.
+- df57838: Popover: document what `isNonModal` turns off, including outside-click dismissal.
+- 2ee8d68: Table: `density` on `Table` now reaches its cells, including in nested tables. A `density` on a cell still overrides it. Tables already set to `compact` will get tighter rows. Cells no longer emit `data-density` unless they set it.
+- 28931ed: Tabs: the selected tab uses the accent text colour, so its label meets WCAG AA on light themes.
+- 8987da9: Toast: a toast replaced by id gets its full duration instead of keeping the time left on the old one.
+
 ## 0.4.1
 
 ### Patch Changes
