@@ -126,6 +126,54 @@ describe("Toast", () => {
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
+  it("gives a toast replaced by id its full duration", () => {
+    vi.useFakeTimers();
+
+    function Export() {
+      const toast = useToast();
+
+      return (
+        <>
+          <Button
+            onPress={() => toast.success({ id: "export", title: "Exporting" })}
+          >
+            Start
+          </Button>
+          <Button
+            onPress={() => toast.success({ id: "export", title: "Ready" })}
+          >
+            Finish
+          </Button>
+          <Button onPress={() => toast.error({ title: "Unrelated" })}>
+            Other
+          </Button>
+        </>
+      );
+    }
+
+    render(
+      <Toast.Provider defaultDuration={1000}>
+        <Export />
+        <Toast.Region />
+      </Toast.Provider>,
+    );
+    const press = (name: string) =>
+      act(() => screen.getByRole("button", { name }).click());
+    const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+    press("Start");
+    wait(800);
+    press("Finish");
+    wait(800);
+    expect(screen.getByText("Ready")).toBeInTheDocument();
+
+    // An unrelated toast doesn't extend it.
+    press("Other");
+    wait(200);
+    expect(screen.queryByText("Ready")).not.toBeInTheDocument();
+    expect(screen.getByText("Unrelated")).toBeInTheDocument();
+  });
+
   it("has no axe violations", async () => {
     const { container } = render(
       <Toast.Provider

@@ -234,7 +234,9 @@ function ToastItem({ toast, onDismiss }: ToastItemProps) {
     );
 
     return () => window.clearTimeout(timeout);
-  }, [onDismiss, toast.duration, toast.id]);
+    // `show` makes a new message each time, so replacing a toast by id restarts
+    // its timer. Other toasts keep theirs.
+  }, [onDismiss, toast]);
 
   const { className, dataAttrs } = toastRecipe({ variant: toast.variant });
 
