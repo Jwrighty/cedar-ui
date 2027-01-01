@@ -38,12 +38,16 @@ export interface RecipeResult {
 }
 
 export function recipe<V extends VariantMap>(config: RecipeConfig<V>) {
-  return (props: VariantProps<V>): RecipeResult => {
+  return (props: {
+    [K in keyof V]: VariantProps<V>[K] | undefined;
+  }): RecipeResult => {
     const classes: string[] = [];
     if (config.base) classes.push(config.base);
     const dataAttrs: Record<string, string> = {};
     for (const name in config.variants) {
       const value = props[name];
+      // Unset: no class or attribute, so CSS can inherit it from a parent.
+      if (value === undefined) continue;
       const className = config.variants[name]?.[value];
       if (className) classes.push(className);
       dataAttrs[`data-${name}`] = value;
