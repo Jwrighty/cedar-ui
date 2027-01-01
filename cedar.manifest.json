@@ -6,11 +6,11 @@
   "packages": {
     "react": {
       "name": "@jwrighty/cedar-react",
-      "version": "0.4.0"
+      "version": "0.4.1"
     },
     "tokens": {
       "name": "@jwrighty/cedar-tokens",
-      "version": "0.4.0"
+      "version": "0.4.1"
     }
   },
   "generatedFrom": {
@@ -966,6 +966,7 @@
       "a11yNotes": [
         "React Aria labels the popover from its trigger and moves focus into the overlay when it opens.",
         "Escape and outside interaction dismiss the popover, then focus returns to the trigger.",
+        "Do not set isNonModal on an ordinary popover: it turns off outside-click dismissal, focus movement, and the dialog role.",
         "Keep interactive content keyboard operable and use a concise trigger label that also names the popover.",
         "Positioning and collision avoidance are delegated to React Aria and adapt to the available viewport space."
       ],
@@ -1068,6 +1069,13 @@
               "required": false,
               "default": "\"md\"",
               "description": "Maximum inline size of the overlay surface."
+            },
+            {
+              "name": "isNonModal",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": "false",
+              "description": "Leaves outside clicks, focus movement, focus containment, and the `dialog`\nrole to your app. Outside clicks don't close the popover, and Escape only\ncloses it while focus is inside. Meant for widgets that manage focus\nthemselves, such as a combobox. The default popover already leaves the page\nvisible, so don't set this to avoid dimming it."
             },
             {
               "name": "className",
@@ -1739,8 +1747,7 @@
               "name": "density",
               "type": "\"compact\" | \"comfortable\" | undefined",
               "required": false,
-              "default": "\"comfortable\"",
-              "description": "Cell density when not inheriting from Table."
+              "description": "Overrides the density inherited from Table for this cell."
             },
             {
               "name": "isNumeric",
@@ -1771,8 +1778,7 @@
               "name": "density",
               "type": "\"compact\" | \"comfortable\" | undefined",
               "required": false,
-              "default": "\"comfortable\"",
-              "description": "Cell density when not inheriting from Table."
+              "description": "Overrides the density inherited from Table for this cell."
             },
             {
               "name": "isNumeric",

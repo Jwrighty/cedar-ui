@@ -63,6 +63,76 @@ describe("Table primitives", () => {
     expect(cell).toHaveStyle({ minWidth: "120px" });
   });
 
+  describe("density", () => {
+    const cells = (density?: "compact" | "comfortable") => (
+      <tbody>
+        <tr>
+          <TableHeaderCell density={density}>Header</TableHeaderCell>
+          <TableCell density={density}>Body</TableCell>
+        </tr>
+      </tbody>
+    );
+    /**
+     * Cell padding as the cascade resolves it, because the class names alone
+     * can look right. jsdom leaves `var()` in place, so follow one level of it.
+     */
+    const paddingOf = (element: HTMLElement) => {
+      const style = getComputedStyle(element);
+      const [, name = "", fallback] =
+        /^var\((--[\w-]+)(?:,\s*(.+))?\)$/.exec(style.paddingBlock) ?? [];
+      return style.getPropertyValue(name) || fallback || style.paddingBlock;
+    };
+    const padding = (role: "columnheader" | "cell") =>
+      paddingOf(screen.getByRole(role));
+    const compact = "var(--semantic-space-inset-sm)";
+    const comfortable = "var(--semantic-space-inset-md)";
+
+    it.each([
+      ["compact table", "compact", undefined, compact],
+      ["comfortable table", "comfortable", undefined, comfortable],
+      ["table with no density", undefined, undefined, comfortable],
+      [
+        "compact cell in a comfortable table",
+        "comfortable",
+        "compact",
+        compact,
+      ],
+      [
+        "comfortable cell in a compact table",
+        "compact",
+        "comfortable",
+        comfortable,
+      ],
+    ] as const)("%s", (_name, table, cell, expected) => {
+      render(<Table density={table}>{cells(cell)}</Table>);
+
+      expect(padding("columnheader")).toBe(expected);
+      expect(padding("cell")).toBe(expected);
+    });
+
+    it("keeps comfortable spacing outside a Cedar table", () => {
+      render(<table>{cells()}</table>);
+
+      expect(padding("cell")).toBe(comfortable);
+    });
+
+    it("gives a nested table its own density", () => {
+      render(
+        <Table density="comfortable">
+          <tbody>
+            <tr>
+              <td>
+                <Table density="compact">{cells()}</Table>
+              </td>
+            </tr>
+          </tbody>
+        </Table>,
+      );
+
+      expect(paddingOf(screen.getByText("Body"))).toBe(compact);
+    });
+  });
+
   it("has no axe violations in a representative data table", async () => {
     const { container } = render(
       <Table aria-label="Runs">

@@ -76,7 +76,7 @@ export interface TableCellProps extends Omit<
 > {
   /** Horizontal alignment. @default "start" */
   align?: TableAlign;
-  /** Cell density when not inheriting from Table. @default "comfortable" */
+  /** Overrides the density inherited from Table for this cell. */
   density?: TableDensity;
   /** Enables tabular-numeral typography. @default false */
   isNumeric?: boolean;
@@ -89,7 +89,7 @@ export interface TableHeaderCellProps extends Omit<
 > {
   /** Horizontal alignment. @default "start" */
   align?: TableAlign;
-  /** Cell density when not inheriting from Table. @default "comfortable" */
+  /** Overrides the density inherited from Table for this cell. */
   density?: TableDensity;
   /** Enables tabular-numeral typography. @default false */
   isNumeric?: boolean;
@@ -142,19 +142,10 @@ export const TableHeaderCell = forwardRef<
   HTMLTableCellElement,
   TableHeaderCellProps
 >(function TableHeaderCell(
-  {
-    align = "start",
-    density = "comfortable",
-    isNumeric = false,
-    className,
-    ...props
-  },
+  { align = "start", density, isNumeric = false, className, ...props },
   ref,
 ) {
-  const { className: variantClass, dataAttrs } = headerCell({
-    align,
-    density,
-  });
+  const { className: variantClass, dataAttrs } = headerCell({ align, density });
 
   return (
     <th
@@ -174,13 +165,7 @@ export const TableHeaderCell = forwardRef<
 /** Styled body cell with optional tabular-numeral treatment. */
 export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
   function TableCell(
-    {
-      align = "start",
-      density = "comfortable",
-      isNumeric = false,
-      className,
-      ...props
-    },
+    { align = "start", density, isNumeric = false, className, ...props },
     ref,
   ) {
     const { className: variantClass, dataAttrs } = cell({ align, density });

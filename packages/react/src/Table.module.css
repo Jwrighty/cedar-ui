@@ -39,20 +39,23 @@
   line-height: var(--base-font-line-height-normal);
 }
 
-.compact .headerCell,
-.compact .cell,
-.headerCell.compact,
-.cell.compact {
-  padding-block: var(--semantic-space-inset-sm);
-  padding-inline: var(--semantic-space-inset-sm);
+/*
+ * Density is an inherited custom property, so the nearest table or cell that
+ * sets one wins, nested tables included. Outside a Cedar table it falls back to
+ * comfortable.
+ */
+.headerCell,
+.cell {
+  padding-block: var(--_cell-padding, var(--semantic-space-inset-md));
+  padding-inline: var(--_cell-padding, var(--semantic-space-inset-md));
 }
 
-.comfortable .headerCell,
-.comfortable .cell,
-.headerCell.comfortable,
-.cell.comfortable {
-  padding-block: var(--semantic-space-inset-md);
-  padding-inline: var(--semantic-space-inset-md);
+.compact {
+  --_cell-padding: var(--semantic-space-inset-sm);
+}
+
+.comfortable {
+  --_cell-padding: var(--semantic-space-inset-md);
 }
 
 .start {

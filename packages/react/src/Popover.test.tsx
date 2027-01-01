@@ -67,6 +67,26 @@ describe("Popover", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("leaves dismissal and dialog semantics to the app when isNonModal, as documented", async () => {
+    const user = userEvent.setup();
+    render(
+      <div>
+        <p>Outside</p>
+        <Popover.Root>
+          <Popover.Trigger>Open details</Popover.Trigger>
+          <Popover.Content isNonModal>Details</Popover.Content>
+        </Popover.Root>
+      </div>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open details" }));
+    await user.click(screen.getByText("Outside"));
+    await user.keyboard("{Escape}");
+
+    expect(screen.getByText("Details")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
   it("supports controlled open state", async () => {
     const onOpenChange = vi.fn();
 
