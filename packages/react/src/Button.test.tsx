@@ -29,6 +29,15 @@ describe("Button", () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
+  it("uses the readable accent, not the action fill, for the ghost label", () => {
+    render(<Button variant="ghost">Open</Button>);
+
+    // The action fill is about 1.5:1 on a light page.
+    expect(getComputedStyle(screen.getByRole("button")).color).toBe(
+      "var(--semantic-color-text-accent)",
+    );
+  });
+
   it("has no axe violations across variants", async () => {
     const { container } = render(
       <>

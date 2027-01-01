@@ -69,7 +69,7 @@
 
 .ghost {
   background: transparent;
-  color: var(--semantic-color-action-rest);
+  color: var(--semantic-color-text-accent);
 }
 .ghost[data-hovered] {
   background: var(--semantic-color-action-subtle);
